@@ -3,7 +3,10 @@
 const app = express();
 const PORT = process.env.PORT || 8080;
 
-app.use(express.static('public'));
+// Vercel serves files from public/ through its CDN; express.static is for local runs.
+if (!process.env.VERCEL) {
+  app.use(express.static('public'));
+}
 
 app.get('/api/services', (req, res) => {
   res.json([
