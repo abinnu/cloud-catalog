@@ -1,4 +1,5 @@
-﻿const express = require('express');
+const express = require('express');
+const path = require('path');
 
 const app = express();
 const PORT = process.env.PORT || 8080;
@@ -7,6 +8,10 @@ const PORT = process.env.PORT || 8080;
 if (!process.env.VERCEL) {
   app.use(express.static('public'));
 }
+
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
 
 app.get('/api/services', (req, res) => {
   res.json([
